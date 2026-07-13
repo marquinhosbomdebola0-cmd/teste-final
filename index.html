@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Projeto Integrador - QR Code</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:750px;
+    background:#222;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,0,0,.5);
+}
+
+h1{
+    color:#ff3b3b;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:20px;
+    line-height:1.7;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:10px;
+    background:#e63946;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#b71c1c;
+}
+
+.hidden{
+    display:none;
+}
+
+#alarme{
+    animation:piscar .7s infinite;
+}
+
+@keyframes piscar{
+
+50%{
+opacity:.3;
+}
+
+}
+
+#terminal{
+
+margin-top:30px;
+font-size:22px;
+line-height:2;
+color:#00ff66;
+font-family:monospace;
+
+}
+
+#final{
+
+display:none;
+
+}
+
+ul{
+
+text-align:left;
+display:inline-block;
+margin-top:20px;
+
+}
+
+li{
+
+margin:10px 0;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PRIMEIRA TELA -->
+
+<div id="tela1">
+
+<h1>⚠ Aviso de Segurança ⚠</h1>
+
+<p>
+
+Você acaba de acessar uma demonstração sobre Engenharia Social.
+
+Este projeto foi desenvolvido para mostrar como um simples QR Code pode convencer alguém a acessar um site desconhecido.
+
+</p>
+
+<button onclick="iniciar()">
+
+Continuar
+
+</button>
+
+</div>
+
+<!-- SEGUNDA TELA -->
+
+<div id="tela2" class="hidden">
+
+<h1 id="alarme">
+
+⚠ ATENÇÃO ⚠
+
+</h1>
+
+<p>
+
+Possível atividade suspeita detectada...
+
+</p>
+
+<div id="terminal">
+
+</div>
+
+</div>
+
+<!-- TERCEIRA TELA -->
+
+<div id="tela3" class="hidden">
+
+<h1>
+
+😂 Era apenas uma simulação!
+
+</h1>
+
+<p>
+
+Nenhum dado do seu celular foi acessado, copiado ou armazenado.
+
+</p>
+
+<br>
+
+<h2>
+
+Objetivo do Projeto
+
+</h2>
+
+<br>
+
+<p>
+
+Este trabalho faz parte do Projeto Integrador do curso de Redes de Computadores.
+
+A intenção é conscientizar as pessoas sobre os riscos de escanear QR Codes de origem desconhecida e mostrar como mensagens alarmantes podem influenciar decisões.
+
+</p>
+
+<br>
+
+<h2>
+
+Como se proteger?
+
+</h2>
+
+<ul>
+
+<li>✔ Verifique o endereço do site antes de continuar.</li>
+
+<li>✔ Evite QR Codes encontrados em locais suspeitos.</li>
+
+<li>✔ Nunca informe senhas sem confirmar a autenticidade do site.</li>
+
+<li>✔ Desconfie de mensagens muito urgentes ou alarmantes.</li>
+
+</ul>
+
+<br>
+
+<button onclick="location.reload()">
+
+Fazer novamente
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const mensagens=[
+
+"Conectando ao servidor...",
+"Verificando conexões...",
+"Analisando permissões...",
+"Simulando acesso aos arquivos...",
+"Finalizando..."
+
+];
+
+let indice=0;
+
+function iniciar(){
+
+document.getElementById("tela1").classList.add("hidden");
+
+document.getElementById("tela2").classList.remove("hidden");
+
+const terminal=document.getElementById("terminal");
+
+const intervalo=setInterval(()=>{
+
+if(indice<mensagens.length){
+
+terminal.innerHTML+=mensagens[indice]+"<br>";
+
+indice++;
+
+}else{
+
+clearInterval(intervalo);
+
+setTimeout(()=>{
+
+document.getElementById("tela2").classList.add("hidden");
+
+document.getElementById("tela3").classList.remove("hidden");
+
+},2000);
+
+}
+
+},1200);
+
+}
+
+</script>
+
+</body>
+</html>
